@@ -604,6 +604,85 @@
   .spray-stage,
   .blend-stage { will-change: transform; }
 
+  /* The drawings (art.js). Every colour that depends on the theme is a
+     variable here, so switching themes recolours them without a redraw.
+     --a-*: glass, plastic and print; --l0..2: the liquid, light to deep. */
+  /* ART PALETTE START */
+  :root {
+    --l0: #b4f3ff; --l1: #27c4e6; --l2: #3f5fe0;
+    --a-line: rgba(214, 236, 244, 0.5);
+    --a-edge: rgba(206, 232, 242, 0.42); --a-edge2: rgba(200, 228, 240, 0.13);
+    --a-body: rgba(210, 236, 245, 0.05); --a-clear: rgba(210, 236, 245, 0.02);
+    --a-hi: rgba(255, 255, 255, 0.62); --a-hub: rgba(214, 236, 244, 0.26);
+    --a-lens: rgba(4, 22, 40, 0.55); --a-floor: rgba(0, 0, 0, 0.6);
+    --a-rod0: #cfd8df; --a-rod1: #7f8c96; --a-rod2: #47525b; --a-rodline: rgba(20, 30, 38, 0.5);
+    --a-tick: rgba(236, 244, 248, 0.92); --a-num: rgba(226, 236, 242, 0.76);
+    --a-mark: #22d3ee; --a-mist: #a8ecfb; --a-drop0: #9fe9fb; --a-drop1: #ffffff;
+    --a-tube0: rgba(226, 240, 246, 0.42); --a-tube1: rgba(8, 24, 36, 0.4);
+    --a-tile0: rgba(8, 40, 56, 0.42); --a-tile1: rgba(4, 26, 40, 0.5);
+    --a-tileline: rgba(255, 255, 255, 0.28); --a-tiletext: #ffffff;
+    --ic-tip: var(--l0); --ic-knob0: #3c4a54; --ic-knob1: #0c1216; --ic-knobline: rgba(214, 236, 244, 0.3);
+  }
+  [data-theme="soft-dark"] {
+    --l0: #cddcff; --l1: #86a0fa; --l2: #4b48cc;
+    --a-line: rgba(208, 218, 238, 0.46);
+    --a-edge: rgba(200, 212, 236, 0.4); --a-edge2: rgba(196, 208, 234, 0.13);
+    --a-body: rgba(205, 216, 240, 0.055); --a-clear: rgba(205, 216, 240, 0.02);
+    --a-hi: rgba(255, 255, 255, 0.6); --a-hub: rgba(208, 218, 238, 0.26);
+    --a-lens: rgba(12, 12, 40, 0.5); --a-floor: rgba(0, 0, 0, 0.55);
+    --a-rod0: #d5d9e2; --a-rod1: #8b919e; --a-rod2: #4d525d; --a-rodline: rgba(22, 24, 32, 0.5);
+    --a-tick: rgba(238, 241, 248, 0.92); --a-num: rgba(226, 231, 242, 0.76);
+    --a-mark: #FF8A1E; --a-mist: #c5d3ff; --a-drop0: #a9bdfb; --a-drop1: #ffffff;
+    --a-tube0: rgba(226, 232, 246, 0.42); --a-tube1: rgba(16, 18, 36, 0.42);
+    --a-tile0: rgba(30, 32, 58, 0.4); --a-tile1: rgba(20, 22, 44, 0.5); --a-tileline: rgba(255, 255, 255, 0.24); --a-tiletext: #ffffff;
+    --ic-tip: var(--l0); --ic-knob0: #4a5160; --ic-knob1: #1d2027; --ic-knobline: rgba(208, 218, 238, 0.24);
+  }
+  [data-theme="light"] {
+    --l0: #d3e2ff; --l1: #8fb0f6; --l2: #5a6fe0;
+    --a-line: rgba(74, 90, 122, 0.5);
+    --a-edge: rgba(78, 96, 132, 0.42); --a-edge2: rgba(96, 114, 150, 0.17);
+    --a-body: rgba(255, 255, 255, 0.34); --a-clear: rgba(255, 255, 255, 0.12);
+    --a-hi: rgba(255, 255, 255, 0.95); --a-hub: rgba(236, 241, 249, 0.85);
+    --a-lens: rgba(40, 52, 104, 0.4); --a-floor: rgba(86, 104, 140, 0.42);
+    --a-rod0: #ffffff; --a-rod1: #d9dfe9; --a-rod2: #a3aec1; --a-rodline: rgba(96, 110, 138, 0.5);
+    --a-tick: #3d4a60; --a-num: #5a6880;
+    --a-mark: #f07a0c; --a-mist: #7fa0f0; --a-drop0: #6f8fea; --a-drop1: #9db9fa;
+    --a-tube0: rgba(255, 255, 255, 0.8); --a-tube1: rgba(82, 100, 138, 0.4);
+    --a-tile0: rgba(255, 255, 255, 0.72); --a-tile1: rgba(240, 245, 255, 0.5); --a-tileline: rgba(255, 255, 255, 0.95); --a-tiletext: #333d4d;
+    --ic-tip: var(--l1); --ic-knob0: #ffffff; --ic-knob1: #bcc6d6; --ic-knobline: rgba(96, 112, 144, 0.4);
+  }
+  /* more than the vessel holds: the liquid turns red */
+  .art-body.over { --l0: #ffd9d6; --l1: #f87171; --l2: #b92f3a; --a-mark: #ef5555; }
+
+  .art-body { display: block; position: relative; transform-origin: 50% 92%; }
+  .art { position: relative; font-variant-numeric: tabular-nums; }
+  /* The soft pedestal under an object is its own still picture behind it. The
+     blur is drawn once; it used to be redrawn with every animation frame. */
+  .art-shade { display: none; position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; }
+  [data-skin="soft"] .art-shade {
+    display: block;
+    fill: var(--bg-0);
+    filter: drop-shadow(5px 5px 9px rgba(160,172,192,.55)) drop-shadow(-4px -4px 9px rgba(255,255,255,.85));
+  }
+  [data-theme="soft-dark"] .art-shade {
+    filter: drop-shadow(5px 5px 10px rgba(0,0,0,.45)) drop-shadow(-4px -4px 9px rgba(255,255,255,.05));
+  }
+  /* the vial runs out of view at the top, the barrel just past its last number */
+  .syringe-stage .art-body {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 4%, #000 var(--fade, 94%), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 4%, #000 var(--fade, 94%), transparent 100%);
+  }
+  /* the pen runs out of its stage on the left */
+  .pen-dial-stage .art-body {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 9%);
+  }
+  /* ART PALETTE END */
+
+  /* sideways a drawing can be pulled, up and down the page scrolls */
+  .syringe-stage, .blend-stage, .spray-stage, .pen-dial-stage { -webkit-user-select: none; user-select: none; }
+  .syringe-stage, .blend-stage, .spray-stage { touch-action: pan-y pinch-zoom; }
+
   /* the syringe is its own replay button */
   .syringe-stage {
     display: block;
@@ -613,7 +692,6 @@
     font: inherit;
     color: inherit;
     cursor: pointer;
-    touch-action: manipulation;
     border-radius: var(--r-md);
   }
 
@@ -627,7 +705,6 @@
     font: inherit;
     color: inherit;
     cursor: pointer;
-    touch-action: manipulation;
     border-radius: var(--r-md);
     align-self: flex-end;
   }
@@ -643,7 +720,6 @@
     font: inherit;
     color: inherit;
     cursor: pointer;
-    touch-action: manipulation;
     border-radius: var(--r-lg);
     overflow: hidden;
     /* the same glass as the other panels on the card, not an opaque block */
@@ -1510,11 +1586,15 @@
     font-size: 13px;
     font-weight: 500;
     box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-    transition: transform 0.3s ease;
+    /* really gone while hidden: moved away alone, its shadow still showed at
+       the bottom edge of phones with a home bar */
+    visibility: hidden;
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.2s ease, visibility 0s linear 0.3s;
     z-index: 100;
   }
 
-  .toast.show { transform: translateY(0); }
+  .toast.show { transform: translateY(0); visibility: visible; opacity: 1; transition-delay: 0s; }
 
   /* Tablet */
   @media (max-width: 920px) {
@@ -2246,11 +2326,6 @@
   [data-skin="soft"] .blend-anchor-pill.active { font-weight: 700; }
 
 
-  /* the artwork sits on the card, not the page — give it a soft pedestal */
-  [data-skin="soft"] .result-syringe .syringe-viz {
-    filter: drop-shadow(5px 5px 10px rgba(160,172,192,.5)) drop-shadow(-4px -4px 9px rgba(255,255,255,.85));
-  }
-
   /* the pen dial sits in a pressed-in well */
   [data-skin="soft"] .pen-dial-stage {
     border: none;
@@ -2422,10 +2497,6 @@
   [data-theme="soft-dark"] .alert.error svg { box-shadow: 3px 3px 8px var(--nd), -3px -3px 8px var(--nl); }
 
   [data-theme="soft-dark"] .bb-row { border-bottom-color: rgba(0,0,0,.28); }
-
-  [data-theme="soft-dark"] .result-syringe .syringe-viz {
-    filter: drop-shadow(5px 5px 10px rgba(0,0,0,.45)) drop-shadow(-4px -4px 9px rgba(255,255,255,.05));
-  }
 
   /* engraved dividers: a dark groove with a faint highlight beneath */
   [data-theme="soft-dark"] .peptide-row {

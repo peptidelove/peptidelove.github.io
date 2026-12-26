@@ -23,7 +23,7 @@ var DEV = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname);
 // Everything the page needs to run. The page, styles and scripts must all be
 // stored or the install fails and the previous release keeps serving; the
 // icons are nice to have and may fail on their own.
-var CORE = ['./', 'styles.css?v=' + VERSION, 'peptides.js?v=' + VERSION, 'app.js?v=' + VERSION];
+var CORE = ['./', 'styles.css?v=' + VERSION, 'peptides.js?v=' + VERSION, 'art.js?v=' + VERSION, 'app.js?v=' + VERSION];
 var EXTRA = ['manifest.json', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
   'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
 
